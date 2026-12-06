@@ -1,4 +1,4 @@
-// i18n/request.ts
+// Carga messages/es.json o messages/en.json; ambos deben conservar las mismas claves.
 import {getRequestConfig} from 'next-intl/server';
 import {routing} from './routing';
 

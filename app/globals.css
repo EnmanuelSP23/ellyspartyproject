@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
+/* Colores globales; las clases Tailwind de cada componente pueden sobrescribirlos. */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/* Expone las variables como utilidades de Tailwind CSS v4. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,6 +14,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Valores globales alternativos cuando el dispositivo prefiere el modo oscuro. */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;

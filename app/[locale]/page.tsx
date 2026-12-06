@@ -6,6 +6,7 @@ interface HomePageProps {
   params: Promise<{ locale: string }>;
 }
 
+// Reutiliza textos traducidos para SEO y declara las versiones ES/EN de la portada.
 export async function generateMetadata({ params }: HomePageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Hero' });
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: HomePageProps) {
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
+  // Cada bloque corresponde a una sección de messages/es.json y messages/en.json.
   const tFaq = await getTranslations('Faq');
   const tHero = await getTranslations('Hero');
   const tWelcome = await getTranslations('Welcome');

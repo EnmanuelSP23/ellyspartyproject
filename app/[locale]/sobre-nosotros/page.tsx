@@ -4,6 +4,7 @@ interface AboutPageProps {
   params: Promise<{ locale: string }>;
 }
 
+// Usa el bloque About de traducciones tanto para SEO como para el contenido.
 export async function generateMetadata({ params }: AboutPageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'About' });

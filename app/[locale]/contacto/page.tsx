@@ -4,6 +4,7 @@ interface ContactoPageProps {
   params: Promise<{ locale: string }>;
 }
 
+// SEO de contacto localizado; las URLs alternas relacionan las versiones ES/EN.
 export async function generateMetadata({ params }: ContactoPageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'ContactPage' });
@@ -24,6 +25,8 @@ export async function generateMetadata({ params }: ContactoPageProps) {
   };
 }
 
+// Contacto directo por teléfono/correo; esta página no procesa reservas ni formularios.
+// Al cambiar datos del negocio, revisar también Footer y el JSON-LD del layout.
 export default async function ContactoPage() {
   // Cargamos los dos bloques de traducciones necesarios
   const tContact = await getTranslations('ContactPage');

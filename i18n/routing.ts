@@ -1,4 +1,4 @@
-// i18n/routing.ts
+// Configuración compartida por el proxy, la validación de rutas y el sitemap.
 import {defineRouting} from 'next-intl/routing';
 import {createNavigation} from 'next-intl/navigation';
 
@@ -10,5 +10,5 @@ export const routing = defineRouting({
   defaultLocale: 'es'
 });
 
-// Esto exporta los componentes de navegación bilingües que usaremos más adelante
+// Helpers de next-intl disponibles para navegar respetando esta configuración.
 export const {Link, redirect, usePathname, useRouter} = createNavigation(routing);

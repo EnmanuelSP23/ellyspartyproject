@@ -6,6 +6,7 @@ interface ServiciosPageProps {
   params: Promise<{ locale: string }>;
 }
 
+// Metadatos del catálogo y enlaces equivalentes para buscadores en ambos idiomas.
 export async function generateMetadata({ params }: ServiciosPageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Services' });
@@ -30,6 +31,8 @@ export default async function ServiciosPage({ params }: ServiciosPageProps) {
   const { locale } = await params;
   const t = await getTranslations('Services');
 
+  // Los id deben coincidir con lib/catalog-categories.ts y el inventario de detalle.
+  // Las imágenes se guardan en public/inventario; respetar mayúsculas en los nombres.
   const categorias = [
     {
       id: 'bouncy-houses',

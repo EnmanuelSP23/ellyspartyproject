@@ -9,6 +9,7 @@ interface PageProps {
   params: Promise<{ locale: string; categoria: string }>;
 }
 
+// Valida la URL antes de consultar los textos usados en SEO.
 export async function generateMetadata({ params }: PageProps) {
   const { locale, categoria } = await params;
   if (!hasLocale(routing.locales, locale) || !isCatalogCategory(categoria)) {
@@ -39,11 +40,13 @@ export default async function CategoriaDetallePage({ params }: PageProps) {
     notFound();
   }
   
-  // Pasa el locale explícitamente como segundo argumento:
+  // Carga CategoryDetail en el idioma de la URL.
   const t = await getTranslations({ locale, namespace: 'CategoryDetail' });
 
   // Mapeo estático de imágenes, videos y precios base que no requieren traducción
   // Hacemos que 'img' y 'video' sean opcionales (?) para soportar ambos formatos
+  // Cada id necesita name, size y desc en CategoryDetail.categories de ambos JSON.
+  // Archivos en public/inventario se referencian como /inventario/nombre.ext.
   const BD_IMAGENES_PRECIOS: Record<
     CatalogCategory,
     {
@@ -88,7 +91,7 @@ export default async function CategoriaDetallePage({ params }: PageProps) {
         { id: 'popcorn', price: '$60', img: '/inventario/popcorn.jpg' },
         { id: 'cotton', price: '$60', img: '/inventario/cotton.jpg' },
         { id: 'packages', price: 'Promo', img: '/inventario/promo.jpg' },
-        // TODO: Update both translated descriptions when the owner provides the $300 package inclusions and duration.
+        // Pendiente: precisar ambas descripciones cuando el dueño confirme duración e inclusiones del paquete de $300.
         { id: 'photo-booth-hora-loca', price: '$300', img: '/inventario/photobooth1.jpg' },
         { id: 'gold-easel', price: '$20', img: '/inventario/goldeasel.jpg' },
         { id: 'cake-stand', price: '$10', img: '/inventario/cakestand.jpg' },

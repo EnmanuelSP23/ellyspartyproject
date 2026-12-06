@@ -13,6 +13,7 @@ interface LayoutProps {
   params: Promise<{ locale: string }>;
 }
 
+// SEO base compartido; cada página puede definir su título y descripción.
 export const metadata = {
   manifest: '/manifest.json',
   title: {
@@ -28,6 +29,7 @@ export const metadata = {
   },
 }
 
+// Estructura común de todas las páginas: idioma, navegación, pie y analítica.
 export default async function LocaleLayout({ children, params }: LayoutProps) {
   // 1. Resolvemos la promesa de params usando await antes de usar "locale"
   const resolvedParams = await params;
@@ -43,6 +45,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     <html lang={locale}>
       <body>
         <NextIntlClientProvider messages={messages}>
+          {/* Datos del negocio para buscadores; sincronizar con Contacto y Footer. */}
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -97,6 +100,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                     closes: "19:00",
                   },
                 ],
+              // Evita que un carácter "<" del contenido cierre el script.
               }).replace(/</g, '\\u003c'),
             }}
           />
@@ -104,6 +108,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           {children}
           <Footer />
         </NextIntlClientProvider>
+        {/* Analítica opcional: configurar NEXT_PUBLIC_GA_ID en el entorno de despliegue. */}
         {process.env.NEXT_PUBLIC_GA_ID ? (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         ) : null}

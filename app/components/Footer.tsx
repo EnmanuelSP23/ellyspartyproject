@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+// Pie compartido: textos en Footer de ambos JSON; contacto y redes definidos aquí.
+// Mantener estos datos alineados con Contacto y el JSON-LD de [locale]/layout.tsx.
 export default async function Footer() {
   const t = await getTranslations('Footer');
 

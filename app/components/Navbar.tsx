@@ -15,7 +15,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  // Función para cambiar de idioma manteniendo la ruta actual
+  // Reemplaza solo el primer segmento (/es o /en), conservando la página actual.
   const handleLanguageChange = (newLocale: string) => {
     const segments = pathname.split('/');
     segments[1] = newLocale;

@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin(); // Se encarga automáticamente de b
 
 const nextConfig: NextConfig = {
   images: {
+    // Dominios externos permitidos para next/image; no afecta a imágenes en public/.
     remotePatterns: [
       {
         protocol: 'https',
