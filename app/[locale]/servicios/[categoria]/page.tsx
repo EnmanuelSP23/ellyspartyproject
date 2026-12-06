@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+import { routing } from '@/i18n/routing';
+import { isCatalogCategory, type CatalogCategory } from '@/lib/catalog-categories';
 
 interface PageProps {
   params: Promise<{ locale: string; categoria: string }>;
@@ -8,6 +11,9 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale, categoria } = await params;
+  if (!hasLocale(routing.locales, locale) || !isCatalogCategory(categoria)) {
+    notFound();
+  }
   const t = await getTranslations({ locale, namespace: 'CategoryDetail' });
   const title = t(`categories.${categoria}.title`);
   return {
@@ -29,6 +35,9 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function CategoriaDetallePage({ params }: PageProps) {
   const { locale, categoria } = await params;
+  if (!hasLocale(routing.locales, locale) || !isCatalogCategory(categoria)) {
+    notFound();
+  }
   
   // Pasa el locale explícitamente como segundo argumento:
   const t = await getTranslations({ locale, namespace: 'CategoryDetail' });
@@ -36,7 +45,7 @@ export default async function CategoriaDetallePage({ params }: PageProps) {
   // Mapeo estático de imágenes, videos y precios base que no requieren traducción
   // Hacemos que 'img' y 'video' sean opcionales (?) para soportar ambos formatos
   const BD_IMAGENES_PRECIOS: Record<
-    string,
+    CatalogCategory,
     {
       items: Array<{
         id: string;
@@ -79,6 +88,8 @@ export default async function CategoriaDetallePage({ params }: PageProps) {
         { id: 'popcorn', price: '$60', img: '/inventario/popcorn.jpg' },
         { id: 'cotton', price: '$60', img: '/inventario/cotton.jpg' },
         { id: 'packages', price: 'Promo', img: '/inventario/promo.jpg' },
+        // TODO: Update both translated descriptions when the owner provides the $300 package inclusions and duration.
+        { id: 'photo-booth-hora-loca', price: '$300', img: '/inventario/photobooth1.jpg' },
         { id: 'gold-easel', price: '$20', img: '/inventario/goldeasel.jpg' },
         { id: 'cake-stand', price: '$10', img: '/inventario/cakestand.jpg' },
         { id: 'wooden-arch', price: '$150', img: '/inventario/woodenarc.jpg' },
@@ -152,7 +163,7 @@ export default async function CategoriaDetallePage({ params }: PageProps) {
                     <img 
                       src={item.img || '/placeholder.jpg'} 
                       alt={item.name} 
-                      className="w-full h-full object-cover" 
+                      className="w-full h-full object-cover"
                     />
                   )}
                   

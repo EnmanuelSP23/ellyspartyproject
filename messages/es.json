@@ -7,7 +7,7 @@
   },
   "Hero": {
     "title": "¡Hacemos que cada celebración sea inolvidable!",
-    "badge": "Bounce Houses, Water Slides, Tents, Tables, Chairs & Party Rentals serving Lynn, Lynnfield, Peabody, Salem, Saugus, Revere, Beverly, Danvers and surrounding Massachusetts areas.",
+    "badge": "Alquiler de casas inflables, toboganes acuáticos, carpas, mesas, sillas y artículos para fiestas en Lynn, Lynnfield, Peabody, Salem, Saugus, Revere, Beverly, Danvers y zonas cercanas de Massachusetts.",
     "button": "Ver Catálogo"
   },
   "Welcome": {
@@ -248,6 +248,11 @@
             "name": "Paquetes de Fiesta (Party Packages)",
             "size": "Personalizado",
             "desc": "Combina inflables, mobiliario y máquinas de snacks a un precio especial con descuento."
+          },
+          "photo-booth-hora-loca": {
+            "name": "Photo Booth + Hora Loca",
+            "size": "Tamaño único",
+            "desc": "Captura recuerdos divertidos y llena tu celebración de energía con nuestro paquete de Photo Booth + Hora Loca. Una combinación festiva de fotos y entretenimiento para bodas, cumpleaños y eventos especiales."
           },
           "gold-easel": {
             "name": "Caballete Dorado (Gold Easel Stand)",
