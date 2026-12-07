@@ -54,8 +54,8 @@ export default async function ContactoPage() {
               <span className="block text-xs font-bold text-blue-600 tracking-wider">
                 {tContact('phoneLabel')}
               </span>
-              <a href="tel:7816925367" className="text-lg font-extrabold text-blue-900 hover:underline">
-                781-692-5367
+              <a href="tel:7814738286" className="text-lg font-extrabold text-blue-900 hover:underline">
+                781-473-8286
               </a>
             </div>
           </div>

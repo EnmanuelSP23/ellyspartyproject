@@ -40,7 +40,7 @@ export default async function Footer() {
               <span>📍</span> Massachusetts, USA
             </li>
             <li className="flex items-center gap-2">
-              <span>📞</span> 781-692-5367
+              <span>📞</span> 781-473-8286
             </li>
             <li className="flex items-center gap-2">
               <span>✉️</span> ellyspartyrental@gmail.com

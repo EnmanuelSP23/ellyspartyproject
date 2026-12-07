@@ -57,7 +57,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 description:
                   "Bounce Houses, Water Slides, Tents, Tables, Chairs & Party Rentals in Massachusetts",
                 url: "https://ellyspartyrental.com",
-                telephone: "+1-781-692-5367",
+                telephone: "+1-781-473-8286",
                 email: "ellyspartyrental@gmail.com",
                 sameAs: [
                   "https://www.facebook.com/profile.php?id=61562728685865",
